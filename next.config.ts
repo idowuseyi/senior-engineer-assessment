@@ -1,7 +1,60 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Enable React Strict Mode for better development experience
+  reactStrictMode: true,
+
+  // Optimize for production
+  poweredByHeader: false,
+
+  // Configure headers for additional security
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [
+          {
+            key: 'X-DNS-Prefetch-Control',
+            value: 'on',
+          },
+          {
+            key: 'Strict-Transport-Security',
+            value: 'max-age=63072000; includeSubDomains; preload',
+          },
+          {
+            key: 'X-Frame-Options',
+            value: 'SAMEORIGIN',
+          },
+          {
+            key: 'X-Content-Type-Options',
+            value: 'nosniff',
+          },
+          {
+            key: 'Referrer-Policy',
+            value: 'strict-origin-when-cross-origin',
+          },
+          {
+            key: 'Permissions-Policy',
+            value: 'camera=(), microphone=(), geolocation=()',
+          },
+        ],
+      },
+    ];
+  },
+
+  // Allow Tally.so images if needed
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'tally.so',
+      },
+      {
+        protocol: 'https',
+        hostname: '*.tally.so',
+      },
+    ],
+  },
 };
 
 export default nextConfig;
